@@ -106,19 +106,21 @@ print("          TOI UU MO HINH SVM")
 print("==========================================")
 
 svm_pipeline = Pipeline([
-    ("tfidf", TfidfVectorizer(ngram_range=(1, 2))),
+    ("tfidf", TfidfVectorizer()),
     ("clf", LinearSVC(random_state=42))
 ])
 
 param_grid = {
-    "clf__C": [0.1, 1.0, 10.0]
+    "tfidf__ngram_range": [(1, 1), (1, 2), (1, 3)],
+    "tfidf__sublinear_tf": [False, True],
+    "clf__C": [0.1, 0.5, 1.0, 5.0, 10.0]
 }
 
 grid = GridSearchCV(
     svm_pipeline,
     param_grid,
     cv=5,
-    scoring="accuracy"
+    scoring="f1_macro"
 )
 
 grid.fit(X_train, y_train)
