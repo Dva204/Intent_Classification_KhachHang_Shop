@@ -1,3 +1,5 @@
+import csv
+import os
 import joblib 
 from preprocess import clean_text
 
@@ -26,6 +28,14 @@ def predict_intent(question):
     confidence = probs[best_idx]
 
     return cleaned, label, confidence, probs
+
+def log_low_confidence(question, label, confidence, log_file="low_confidence_log.csv"):
+    file_exists = os.path.isfile(log_file)
+    with open(log_file, mode="a", newline="", encoding="utf-8-sig") as f:
+        writer = csv.writer(f)
+        if not file_exists:
+            writer.writerow(["cau_hoi", "du_doan", "do_tin_cay"])
+        writer.writerow([question, label, round(float(confidence), 4)])
 
 if __name__ == "__main__":
     print("\n======================================")
@@ -63,9 +73,10 @@ if __name__ == "__main__":
         )
 
         if confidence < 0.5:
+            log_low_confidence(question, label, confidence)
             print(
                 "Cảnh báo độ tin cậy thấp, "
-                "nên chuyển đến nhân viên tư vấn"
+                "nên chuyển đến nhân viên tư vấn (đã lưu vào low_confidence_log.csv)"
             )
 
         print("\nXác suất các nhãn: ")
