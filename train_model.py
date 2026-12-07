@@ -34,8 +34,8 @@ X_train, X_test, y_train, y_test = train_test_split(
 )
 
 print("\n===== KIỂM TRA DỮ LIỆU =====")
-print("So luong Train:", len(X_train))
-print("So luong Test:", len(X_test))
+print("Số lượng Train:", len(X_train))
+print("Số lượng Test:", len(X_test))
 
 model = Pipeline([
     ("tfidf", TfidfVectorizer(ngram_range=(1, 2))),
@@ -116,7 +116,7 @@ plt.close()
 
 print("\nĐã lưu ma trận nhầm lẫn : confusion_matrix.png")
 
-print("\n========== CAC CA DỰ ĐOÁN SAI==========")
+print("\n========== CÁC CA DỰ ĐOÁN SAI ==========")
 
 original_questions = df.loc[X_test.index, "cau_hoi"]
 
@@ -139,4 +139,4 @@ print(f"\nTổng số câu dự đoán sai: {wrong_count}/{len(y_test)}")
 joblib.dump(model, "intent_model.joblib")
 
 print("\nĐã lưu mô hình: intent_model.joblib")
-print("\n========== HOAN THANH CHANG 4 ==========")
+print("\n========== HOÀN THÀNH CHẶNG 4 ==========")
