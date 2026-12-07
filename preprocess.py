@@ -24,9 +24,9 @@ def clean_text(text):
 
     words = text.split()
 
-    for i,word in enumerate(words):
+    for i, word in enumerate(words):
         if word == "m":
-            if i == 0 or words[i - 1] != "size":
+            if "size" not in words[:i]:
                 words[i] = "mình"
         else:
             words[i] = ABBREVIATIONS.get(word, word)
@@ -42,7 +42,9 @@ if __name__ == "__main__":
         "MD921822 giao den dau roi b?",
         "mik muốn hỏi giá sản phẩm này bao nhiu",
         "dép này còn size M k ạ?",
-        "Ừm để mik hỏi lại ba mẹ r báo lại shop"
+        "Ừm để mik hỏi lại ba mẹ r báo lại shop",
+        "shop có size s m l không?",
+        "m muốn hỏi sz s m l có còn ko?"
     ]
 
     for sentence in test_sentences:
