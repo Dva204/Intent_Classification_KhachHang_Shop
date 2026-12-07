@@ -13,6 +13,8 @@ LABEL_NAMES = {
     "khac": "Khác (chào hỏi, cảm ơn,...)"
 }
 
+CONFIDENCE_THRESHOLD = 0.6
+
 def predict_intent(question):
     cleaned = clean_text(question)
 
@@ -62,11 +64,18 @@ if __name__ == "__main__":
             f"Độ tin cậy: {confidence * 100:.2f}%"
         )
 
-        if confidence < 0.5:
+        if confidence < CONFIDENCE_THRESHOLD:
             print(
-                "Cảnh báo độ tin cậy thấp, "
+                f"Cảnh báo độ tin cậy thấp (< {CONFIDENCE_THRESHOLD * 100:.0f}%), "
                 "nên chuyển đến nhân viên tư vấn"
             )
+
+        top2_indices = probs.argsort()[::-1][:2]
+        print("\nTop 2 ý định có xác suất cao nhất:")
+        for rank, idx in enumerate(top2_indices, start=1):
+            cls_name = model.classes_[idx]
+            display_name = LABEL_NAMES.get(cls_name, cls_name)
+            print(f"{rank}. {display_name}: {probs[idx] * 100:.2f}%")
 
         print("\nXác suất các nhãn: ")
 
