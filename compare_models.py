@@ -9,6 +9,7 @@ from sklearn.naive_bayes import MultinomialNB
 from sklearn.metrics import accuracy_score, classification_report, f1_score
 from sklearn.svm import LinearSVC, SVC
 from sklearn.tree import DecisionTreeClassifier
+from sklearn.linear_model import LogisticRegression
 from sklearn.base import clone
 
 df = pd.read_csv("data.csv")
@@ -51,6 +52,10 @@ classifiers = {
         min_samples_leaf=2,
         random_state=42,
         criterion="entropy"
+    ),
+    "Logistic_Regression": LogisticRegression(
+        max_iter=1000,
+        random_state=42
     )
 }
 
@@ -97,7 +102,7 @@ result_df = result_df.sort_values(
 ).reset_index(drop=True)
 
 print("\n==========================================")
-print("       BANG SO SANH 16 TO HOP MO HINH")
+print("       BANG SO SANH 20 TO HOP MO HINH")
 print("==========================================")
 print(result_df.to_string(index=False, float_format="%.4f"))
 
