@@ -26,12 +26,34 @@ def clean_text(text):
     text = str(text).lower()
     #thay mã đơn = token
     text = re.sub(r'\b[a-z]{2,3}\d{4,6}\b', 'ma_don', text) #chuyển thành dạng 2-3 chữ cái và 4-6 chữ số
+    #hàm re.sub có dạng (pattern - quy luật cần tìm, replacement, string)
+    #r''->khai báo chuỗi raw string
+    #\b Ranh giới với từ
+    #[a-z] chữ cái từ a-z
+    #{lặp lại từ 2-3 lần}
+    #\d 1 chữ số bất kỳ từ 0-9, lặp lại từ 4-6 lầ
+
+    #Hai câu hỏi có cùng mục đích là kiểm tra tình trạng đơn hàng. Tuy nhiên, mã đơn hàng khác nhau.
+    #Nếu giữ nguyên mã đơn hàng, mô hình có thể phải học rất nhiều mã khác nhau mà chúng không mang nhiều ý nghĩa trong việc xác định.
+    #Do đó, chúng ta thay tất cả mã đơn hàng hợp lệ thành một token chung là ma_don.
+    #Điều này giúp mô hình tập trung vào nội dung chính của câu hỏi thay vì những mã đơn hàng riêng biệt.
+
+
     #xóa dấu câu và ký tự đặc biệt
     text = re.sub(r'[^\w\s]', ' ', text)
+    #^ : phủ định , \w: ký tự chữ, số hoặc dấu gạch dưới \s: ký tự khoảng trắng
+    #[^\w\s] có nghĩa là tìm những ký tự không phải chữ cái, chữ số, dấu gạch dưới hoặc khoảng trắng.
+    #Sau đó thay thế chúng bằng một khoảng trắng.
 
-    words = text.split()
+    words = text.split() #Hàm .split() có nhiệm vụ tách chuỗi thành một danh sách các từ dựa trên khoảng trắng.
 
-    for i,word in enumerate(words):
+    #VD : text = "shop còn hàng ko bạn"
+
+    #words = text.split()
+    #['shop', 'còn', 'hàng', 'ko', 'bạn']
+
+
+    for i,word in enumerate(words): #enumerate(words) : lấy đồng thời i-vị trí index của từ, word-giá trị của từ tại vị trí đó
         if word == "m":
             if i == 0 or words[i - 1] != "size":
                 words[i] = "mình"

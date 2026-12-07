@@ -19,6 +19,10 @@ df = pd.read_csv("data.csv")
 
 #làm sạch cột câu hỏi
 X = df["cau_hoi"].fillna("").apply(clean_text)
+#lấy 1 câu hỏi
+#thay giá trị bị thiếu bằng chuỗi rỗng thông qua fillna("")
+#làm sạch từng câu hỏi bằng hàm clean_text
+
 
 #lấy nhãn
 y = df["nhan"]
@@ -32,9 +36,9 @@ print(y.value_counts())
 X_train, X_test, y_train, y_test = train_test_split(
     X,
     y,
-    test_size=0.2,
-    stratify=y,
-    random_state=42
+    test_size=0.2,#lấy dữ liệu test 20%
+    stratify=y, #cố định tỉ lệ dữ liệu trong cả tập train và tập test (VD tập dữ liệu ban đầu có 20% nhãn hỏi giá thì trong tập train và test cũng vậy)
+    random_state=42 #số này cố định
 )
 
 print("\n===== KIEM TRA DU LIEU =====")
@@ -55,7 +59,7 @@ vectorizers = {
 #5. Khai báo 4 thuật toán phân loại
 
 classifiers = {
-    "Naive Bayes": MultinomialNB(),
+    "Naive Bayes": MultinomialNB(),#Tính xác suất câu hỏi thuộc từng nhãn và chọn nhãn có xác suất cao nhất
     "SVM_Linear": LinearSVC(random_state=42),
     "SVM_RBF": SVC(kernel="rbf", random_state=42),
     "Decision_Tree": DecisionTreeClassifier(
@@ -141,15 +145,35 @@ param_grid = {
     "clf__C": [0.1, 1.0, 10.0]
 }
 
-#Khởi tạo GridSearchCV
+#0.1 : Mức phạt lỗi nhỏ hơn
+#1.0 : Mức phạt lỗi trung bình
+#10.0 : Mức phạt lỗi lớn hơn
+
+
+
+#Khởi tạo GridSearchCV - ký thuật tìm kiếm tham số tốt nhất bằng cách thử lần lượt các tổ hợp tham số và đánh gái thông quan Cross-validation
 grid = GridSearchCV(
-    svm_pipeline,
-    param_grid,
-    cv=5,
-    scoring="accuracy"
+    svm_pipeline, #mô hình cân tối ywy
+    param_grid, #danh sách các giá trị tham số cần thử
+    cv=5, #Sử dụng 5 fold Cross-validation
+    #Dữ liệu đc chia thành 5 phần : 
+    #Lần 1: Dùng 4 phần để huấn luyện, 1 phần để đánh giá
+    #Lần 2: Đổi phần đánh giá
+    #Lần 3 Tiếp tục cho đến lần thứ 5
+    #Mỗi giá trị c sẽ đc đánh giá 5 lần, với 3 giá trị của C sẽ tổng cộng có 15 lượt đánh giá
+    scoring="accuracy" #sử dụng Accuracy để làm tiêu chí lựa chọn giá trị C có Accuracy trung bình cao nhất qua 5 Fold
 )
 
 grid.fit(X_train, y_train)
+# GridSearchCV sẽ:
+# 1. Chia tập Train thành 5 Fold.
+# 2. Thử C = 0.1.
+# 3. Thử C = 1.0.
+# 4. Thử C = 10.0.
+# 5. Tính điểm Accuracy trung bình của từng giá trị.
+# 6. Chọn giá trị C tốt nhất.
+# Quan trọng: Tập Test không được sử dụng trong quá trình lựa chọn C.
+
 
 #Tìm tham số tốt nhất trên tập train
 print("\nTham số tốt nhất: ")

@@ -1,7 +1,7 @@
 # 1. Import thư viện
 import pandas as pd
-import matplotlib.pyplot as plt
-import joblib
+import matplotlib.pyplot as plt #vẽ biểu đổ
+import joblib #lưu và tải mô hình
 
 from preprocess import clean_text
 
