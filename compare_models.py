@@ -41,10 +41,10 @@ X_train, X_test, y_train, y_test = train_test_split(
     random_state=42 #số này cố định
 )
 
-print("\n===== KIEM TRA DU LIEU =====")
+print("\n===== KIỂM TRA DỮ LIỆU =====")
 print("Train:", len(X_train))
 print("Test:", len(X_test))
-print("\nPhan bo nhan trong tap Test:")
+print("\nPhân bố nhãn trong tập Test:")
 print(y_test.value_counts())
 
 #4. Khai báo 4 phương pháp biểu diễn văn bản
@@ -56,13 +56,27 @@ vectorizers = {
     "TFIDF_bigram": TfidfVectorizer(ngram_range=(1, 2))
 }
 
+#BoW(Bags of word) : là phương pháp biểu diễn văn bản dưới dạng số lần xuất hiện của từ hoặc cụm từ
+#TF-IDF : là phương pháp tính độ quan trọng của từ so với toàn bộ tập dữ liệu, từ quá phổ biến thì sẽ có trọng số IDF thấp
+#TF-IDF(t, d, D) = TF(t, d) x IDF(t, D)
+#t: từ ddang xét
+#d, đoạn văn bản cụ thể
+#D toàn bộ tập văn bản copus với tổng số văn bản N = D
+#TF(t, d) = f(t, d) || f(t, d) là đo tần suất xuất hiện của từ t trong đoạn văn bản d
+#IDF(t, D) = log(N/df(t)) , df(t) là số văn bản trong tập D có chứa từ t
+#là trọng số đo độ hiếm và độ đặc trưng của từ t trên toàn bộ tập dữ liệu D
+
+
+#unigram phân tích câu văn thành các từ đơn riêng trong văn bản
+#bigram phân tích câu thành các cặp từ liên tiếp
+
 #5. Khai báo 4 thuật toán phân loại
 
 classifiers = {
     "Naive Bayes": MultinomialNB(),#Tính xác suất câu hỏi thuộc từng nhãn và chọn nhãn có xác suất cao nhất
-    "SVM_Linear": LinearSVC(random_state=42),
-    "SVM_RBF": SVC(kernel="rbf", random_state=42),
-    "Decision_Tree": DecisionTreeClassifier(
+    "SVM_Linear": LinearSVC(random_state=42),#là SVM tuyến tính tạo 1 siêu phẳng(đường thẳng hoặc mặt phẳng) sao cho khoảng cách từ lề đến các điểm dữ liệu gần nhất của từng lớp là lớn nhất
+    "SVM_RBF": SVC(kernel="rbf", random_state=42),#là SVM phi tuyến đc thực hiện khi SVM k thể chia dữ liệu bằng đường thẳng, RBF tạo ra các ranh giới cong
+    "Decision_Tree": DecisionTreeClassifier(#Cây quyết định ID3 bằng cách tính các Entropy của từng lớp
         max_depth=10,
         min_samples_leaf=2,
         random_state=42,
@@ -83,8 +97,10 @@ for vec_name, vec in vectorizers.items():
             ("vec", clone(vec)),
             ("clf", clone(clf))
         ])
+        #clone: tạo ra thuật toán phân loại hoàn toàn mới để tránh dựa trên phần huấn luyện đã chạy trên trập train và test
 
-        #Huấn luyện
+
+        #Huấn luyện mô hình
         model.fit(X_train, y_train)
 
         #Dự đoán trên tập train
@@ -123,7 +139,7 @@ result_df = result_df.sort_values(
 ).reset_index(drop=True)
 
 print("\n==========================================")
-print("       BANG SO SANH 16 TO HOP MO HINH")
+print("       BẢNG SO SÁNH 16 TỔ HỢP MÔ HÌNH")
 print("==========================================")
 print(result_df.to_string(index=False, float_format="%.4f"))
 
@@ -131,10 +147,11 @@ print(result_df.to_string(index=False, float_format="%.4f"))
 #7. Tối ưu tham số C cho SVM bằng GridSearchCV
 
 print("\n==========================================")
-print("          TOI UU MO HINH SVM")
+print("          TỐI ƯU MÔ HÌNH SVM")
 print("==========================================")
 
 #Tạo Pipeline SVM với TF-IDF Bigram
+#Lựa chọn mô hình huấn luyện chính là SVM với TF-IDF Bigram
 svm_pipeline = Pipeline([
     ("tfidf", TfidfVectorizer(ngram_range=(1, 2))),
     ("clf", LinearSVC(random_state=42))
@@ -145,9 +162,9 @@ param_grid = {
     "clf__C": [0.1, 1.0, 10.0]
 }
 
-#0.1 : Mức phạt lỗi nhỏ hơn
+#0.1 : Mức phạt lỗi nhỏ hơn - dễ gây hiện tượng underfiting do luật lỏng lẻo, dễ chấp nhận cả những phần dự đoán sai, dẫn đến độ tin cậy thấp trên cả tập Train và tập Test
 #1.0 : Mức phạt lỗi trung bình
-#10.0 : Mức phạt lỗi lớn hơn
+#10.0 : Mức phạt lỗi lớn hơn - dễ gây hiện tượng overfitting do luật quá chặt chẽ, ép buộc máy phải luôn đoán chính xác trên từng câu, điều này làm cho máy chỉ trú trọng vào tập train
 
 
 
@@ -196,10 +213,10 @@ svm_test_f1 = f1_score(
     average='macro'
 )
 
-print("\nAccuracy tren tap Test:")
+print("\nAccuracy trên tập Test:")
 print(svm_test_acc)
 
-print("\nMacro F1 tren tap Test:")
+print("\nMacro F1 trên tập Test:")
 print(svm_test_f1)
 
-print("\n===== HOAN THANH THU NGHIEM =====")
+print("\n===== HOÀN THÀNH THỬ NGHIỆM =====")

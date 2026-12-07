@@ -43,8 +43,8 @@ X_train, X_test, y_train, y_test = train_test_split( ##Hàm train_test_split b�
 )
 
 print("\n===== KIỂM TRA DỮ LIỆU =====")
-print("So luong Train:", len(X_train))
-print("So luong Test:", len(X_test))
+print("Số lượng Train:", len(X_train))
+print("Số lượng Test:", len(X_test))
 
 
 # 4. Xây dựng Pipeline xử lý Baseline và huấn luyện
@@ -142,7 +142,7 @@ print("\nĐã lưu ma trận nhầm lẫn : confusion_matrix.png")
 
 #7. Phân tích tất cả các dự đoạn sai
 
-print("\n========== CAC CA DỰ ĐOÁN SAI==========")
+print("\n========== CÁC CA DỰ ĐOÁN SAI ==========")
 
 #Lấy lại câu gốc từ DataFrame
 original_questions = df.loc[X_test.index, "cau_hoi"]
@@ -168,4 +168,4 @@ print(f"\nTổng số câu dự đoán sai: {wrong_count}/{len(y_test)}")
 joblib.dump(model, "intent_model.joblib")
 
 print("\nĐã lưu mô hình: intent_model.joblib")
-print("\n========== HOAN THANH CHANG 4 ==========")
+print("\n========== HOÀN THÀNH CHẶNG 4 ==========")
