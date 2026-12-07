@@ -37,10 +37,10 @@ X_train, X_test, y_train, y_test = train_test_split(
     random_state=42
 )
 
-print("\n===== KIEM TRA DU LIEU =====")
+print("\n===== KIỂM TRA DỮ LIỆU =====")
 print("Train:", len(X_train))
 print("Test:", len(X_test))
-print("\nPhan bo nhan trong tap Test:")
+print("\nPhân bố nhãn trong tập Test:")
 print(y_test.value_counts())
 
 #4. Khai báo 4 phương pháp biểu diễn văn bản
@@ -119,7 +119,7 @@ result_df = result_df.sort_values(
 ).reset_index(drop=True)
 
 print("\n==========================================")
-print("       BANG SO SANH 16 TO HOP MO HINH")
+print("       BẢNG SO SÁNH 16 TỔ HỢP MÔ HÌNH")
 print("==========================================")
 print(result_df.to_string(index=False, float_format="%.4f"))
 
@@ -127,7 +127,7 @@ print(result_df.to_string(index=False, float_format="%.4f"))
 #7. Tối ưu tham số C cho SVM bằng GridSearchCV
 
 print("\n==========================================")
-print("          TOI UU MO HINH SVM")
+print("          TỐI ƯU MÔ HÌNH SVM")
 print("==========================================")
 
 #Tạo Pipeline SVM với TF-IDF Bigram
@@ -172,10 +172,10 @@ svm_test_f1 = f1_score(
     average='macro'
 )
 
-print("\nAccuracy tren tap Test:")
+print("\nAccuracy trên tập Test:")
 print(svm_test_acc)
 
-print("\nMacro F1 tren tap Test:")
+print("\nMacro F1 trên tập Test:")
 print(svm_test_f1)
 
-print("\n===== HOAN THANH THU NGHIEM =====")
+print("\n===== HOÀN THÀNH THỬ NGHIỆM =====")
