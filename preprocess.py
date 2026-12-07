@@ -14,12 +14,20 @@ ABBREVIATIONS = {
         "mk": "mình",
         "sz": "size",
         "b": "bạn",
-        "r": "rồi"
+        "r": "rồi",
+        "đh": "đơn hàng",
+        "dh": "đơn hàng",
+        "ntn": "như thế nào",
+        "vs": "với",
+        "ib": "inbox",
+        "rep": "trả lời",
+        "tl": "trả lời",
+        "t": "tôi"
     }
 
 def clean_text(text):
     text = str(text).lower()
-    text = re.sub(r'\b[a-z]{2,3}\d{4,6}\b', 'ma_don', text)
+    text = re.sub(r'\b[a-z]{2,3}-?\d{4,6}\b', 'ma_don', text)
     text = re.sub(r'[^\w\s]', ' ', text)
 
     words = text.split()
@@ -42,7 +50,8 @@ if __name__ == "__main__":
         "MD921822 giao den dau roi b?",
         "mik muốn hỏi giá sản phẩm này bao nhiu",
         "dép này còn size M k ạ?",
-        "Ừm để mik hỏi lại ba mẹ r báo lại shop"
+        "Ừm để mik hỏi lại ba mẹ r báo lại shop",
+        "đh DH-12345 giao ntn r shop rep ib vs"
     ]
 
     for sentence in test_sentences:
